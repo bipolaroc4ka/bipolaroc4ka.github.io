@@ -86,3 +86,11 @@ footer .mark{border-radius:50%}
 @media(max-width:680px){.hero{padding-top:65px}.signal-strip{grid-template-columns:repeat(3,1fr);gap:8px;padding:20px 0}.signal-strip>div{gap:7px}.signal-strip strong{font-size:25px}.signal-strip span{font-size:8px}.signal-strip>p{font-size:8px}.section{padding:82px 0}.project{min-height:0}.project-visual{height:135px}.contact{padding:30px 24px}}
 @media(max-width:420px){h1{font-size:43px}.signal-strip{grid-template-columns:1fr 1fr}.signal-strip>div:last-of-type{display:none}.signal-strip>p{grid-column:1/-1}.contact .primary{display:inline-block;margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.project,.primary{transition:none}}
+
+.project-banner{height:150px;margin:18px -25px 20px;display:grid;place-items:center;position:relative;overflow:hidden;font-size:52px;color:var(--accent);background:radial-gradient(circle,#c6f36a20,transparent 58%),linear-gradient(135deg,#1c2924,#111719)}
+.project-banner:before,.project-banner:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #c6f36a2b;border-radius:50%}
+.project-banner:after{width:230px;height:230px;border-color:#ffffff0b}
+.project:nth-child(1) .project-banner{color:#c0aaff;background:radial-gradient(circle,#a48aff30,transparent 55%),linear-gradient(135deg,#211f35,#15151e)}
+.project:nth-child(2) .project-banner{color:#9cc4ff;background:radial-gradient(circle,#6c9fff2a,transparent 55%),linear-gradient(135deg,#17263a,#121820)}
+.project:nth-child(3) .project-banner{color:#ffd27b;background:radial-gradient(circle,#ffcb6a24,transparent 55%),linear-gradient(135deg,#30291d,#181812)}
+.project:nth-child(4) .project-banner{color:#8be0d0;background:radial-gradient(circle,#68d7c52b,transparent 55%),linear-gradient(135deg,#152d2c,#121b1c)}

@@ -162,3 +162,5 @@
   .project-card .project-links{gap:8px}
   .project-card .project-links a{padding:0 10px;font-size:9px}
 }
+
+.project.project-card.seen:hover{transform:translateY(-5px);border-color:#c8f16966;box-shadow:0 24px 70px #0005}

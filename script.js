@@ -19,7 +19,16 @@ return '<div class="visual-language"><span>Guten</span><b>Tag.</b><i>WORTSCHATZ 
 }
 function render(){
 const t=dict[lang],visible=projects.filter(p=>filter==="all"||p.category===filter);
-grid.innerHTML=visible.map((p,i)=>'<article class="project" style="--delay:'+i*70+'ms"><div class="project-visual pv-'+p.visual+'">'+visualMarkup(p)+'</div><div class="project-content"><div class="project-top"><span>'+p.type+'</span><span class="status"><i></i>'+t.live+'</span></div><div class="project-title-row"><h3>'+names[p.id]+'</h3><span class="project-index">0'+(projects.indexOf(p)+1)+'</span></div><p>'+p.description[lang]+'</p><div class="tags">'+p.tags.map(x=>'<span>'+x+'</span>').join("")+'</div><div class="project-links"><a class="project-live" href="'+p.demo+'" target="_blank" rel="noopener">'+t.demo+' <span>↗</span></a><a href="'+p.repo+'" target="_blank" rel="noopener">'+t.source+' ↗</a></div></div></article>').join("");
+grid.innerHTML=visible.map((p,i)=>{
+const n=projects.indexOf(p)+1;
+return '<article class="project project-card" style="--delay:'+i*70+'ms">'+
+'<div class="project-card-head"><span class="project-category">'+p.type+'</span><span class="project-status"><i></i>'+t.live+'</span></div>'+
+'<div class="project-preview pv-'+p.id+'">'+visualMarkup(p)+'<span class="preview-index">PROJECT / 0'+n+'</span></div>'+
+'<div class="project-card-body"><div class="project-title-row"><h3>'+names[p.id]+'</h3><span class="project-index">0'+n+'</span></div>'+
+'<p class="project-description">'+p.description[lang]+'</p>'+
+'<div class="project-card-bottom"><div class="tags">'+p.tags.map(x=>'<span>'+x+'</span>').join("")+'</div>'+
+'<div class="project-links"><a class="project-live" href="'+p.demo+'" target="_blank" rel="noopener">'+t.demo+' <span>↗</span></a><a class="project-source" href="'+p.repo+'" target="_blank" rel="noopener">'+t.source+' ↗</a></div></div></div></article>';
+}).join("");
 observeProjects();
 }
 function setLang(next){
